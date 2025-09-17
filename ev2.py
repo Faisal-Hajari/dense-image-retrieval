@@ -36,7 +36,22 @@ class Kerpaty_cococ:
     def __len__(self):
         return len(self.dataset)
 
-
+class Fliker:
+    def __init__(self, root:str, single_caption: bool = True):
+        self.root = root
+        self.dataset = pd.read_csv(os.path.join(root,'results.csv'), sep='|')
+        self.single_caption = single_caption
+        
+    def __getitem__(self, idx):
+        image_filename, index, captions = self.dataset.iloc[idx].values
+        image_path = os.path.join("./FLIKER/flickr30k_images", image_filename)
+        image = Image.open(image_path)
+        
+        return image, captions
+    
+    def __len__(self):
+        return len(self.dataset)
+        
 def compute_similarity_max_crop(images_df, texts_df):
     """
     Compute similarity matrices for multi-crop retrieval (InvAttenRetrival).
